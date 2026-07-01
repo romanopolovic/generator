@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern Invoice Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <span class="eyebrow">Netlify-ready</span>
+          <h1>Modern Invoice Studio</h1>
+          <p>
+            Moderan generator računa i ponuda za vlastiti biznis. Nije namijenjen
+            imitiranju službenih računa tuđih brendova ili trgovina.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="loadDemoBtn" class="btn btn-secondary">Demo podaci</button>
+          <button id="resetBtn" class="btn btn-ghost">Reset</button>
+          <button id="printBtn" class="btn btn-primary">Print / PDF</button>
+        </div>
+      </header>
+
+      <main class="app-grid">
+        <section class="panel controls">
+          <div class="notice">
+            <strong>Napomena:</strong> Ovaj alat pravi vlastite račune / proforme za
+            legalnu poslovnu upotrebu. Nemoj ga koristiti za lažno predstavljanje,
+            imitiranje Nike, Adidas, Apple ili drugih službenih prodavača.
+          </div>
+
+          <form id="invoiceForm">
+            <div class="section-title-row">
+              <h2>Podaci prodavača</h2>
+              <span class="section-badge">Tvoj brend</span>
+            </div>
+            <div class="grid two-col">
+              <label>
+                Naziv firme / shopa
+                <input type="text" id="sellerName" placeholder="npr. Blue Market Studio" />
+              </label>
+              <label>
+                Kontakt email
+                <input type="email" id="sellerEmail" placeholder="info@tvojshop.com" />
+              </label>
+              <label>
+                Telefon
+                <input type="text" id="sellerPhone" placeholder="+387 61 000 000" />
+              </label>
+              <label>
+                Web stranica
+                <input type="text" id="sellerWebsite" placeholder="www.tvojshop.com" />
+              </label>
+              <label class="full-width">
+                Adresa
+                <input type="text" id="sellerAddress" placeholder="Ulica, grad, država" />
+              </label>
+              <label>
+                ID / PIB / VAT
+                <input type="text" id="sellerTaxId" placeholder="PDV / poreski broj" />
+              </label>
+              <label>
+                Broj računa za uplatu
+                <input type="text" id="sellerBank" placeholder="IBAN / račun" />
+              </label>
+            </div>
+
+            <div class="section-title-row">
+              <h2>Podaci kupca</h2>
+              <span class="section-badge">Kupac unosi</span>
+            </div>
+            <div class="grid two-col">
+              <label>
+                Ime i prezime / firma
+                <input type="text" id="buyerName" placeholder="Ime kupca" />
+              </label>
+              <label>
+                Email
+                <input type="email" id="buyerEmail" placeholder="kupac@email.com" />
+              </label>
+              <label>
+                Telefon
+                <input type="text" id="buyerPhone" placeholder="Broj telefona" />
+              </label>
+              <label>
+                ID kupca (opcionalno)
+                <input type="text" id="buyerId" placeholder="PIB / ID / broj narudžbe" />
+              </label>
+              <label class="full-width">
+                Adresa kupca
+                <input type="text" id="buyerAddress" placeholder="Ulica, grad, država" />
+              </label>
+            </div>
+
+            <div class="section-title-row">
+              <h2>Račun</h2>
+              <span class="section-badge">Detalji</span>
+            </div>
+            <div class="grid three-col">
+              <label>
+                Broj računa
+                <input type="text" id="invoiceNumber" placeholder="INV-2026-001" />
+              </label>
+              <label>
+                Datum izdavanja
+                <input type="date" id="issueDate" />
+              </label>
+              <label>
+                Rok plaćanja
+                <input type="date" id="dueDate" />
+              </label>
+              <label>
+                Valuta
+                <select id="currency">
+                  <option value="EUR">EUR (€)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="BAM">BAM (KM)</option>
+                  <option value="RSD">RSD (дин)</option>
+                  <option value="HRK">HRK (€ obračun)</option>
+                  <option value="CHF">CHF</option>
+                </select>
+              </label>
+              <label>
+                Status
+                <select id="invoiceStatus">
+                  <option value="UNPAID">Neplaćeno</option>
+                  <option value="PAID">Plaćeno</option>
+                  <option value="PARTIAL">Djelimično plaćeno</option>
+                  <option value="PROFORMA">Proforma</option>
+                </select>
+              </label>
+              <label>
+                Referenca narudžbe
+                <input type="text" id="orderRef" placeholder="ORDER-101" />
+              </label>
+            </div>
+
+            <div class="section-title-row">
+              <h2>Proizvodi / stavke</h2>
+              <button type="button" id="addItemBtn" class="btn btn-small btn-secondary">+ Dodaj stavku</button>
+            </div>
+            <div id="itemsContainer" class="items-container"></div>
+
+            <div class="section-title-row">
+              <h2>Iznosi</h2>
+              <span class="section-badge">Automatski obračun</span>
+            </div>
+            <div class="grid three-col">
+              <label>
+                Dostava
+                <input type="number" id="shipping" step="0.01" min="0" placeholder="0.00" />
+              </label>
+              <label>
+                Popust
+                <input type="number" id="discount" step="0.01" min="0" placeholder="0.00" />
+              </label>
+              <label>
+                Porez %
+                <input type="number" id="taxRate" step="0.01" min="0" placeholder="17" />
+              </label>
+            </div>
+
+            <div class="section-title-row">
+              <h2>Dodatno</h2>
+              <span class="section-badge">Napomene</span>
+            </div>
+            <div class="grid two-col">
+              <label class="full-width">
+                Napomena kupcu
+                <textarea id="notes" rows="4" placeholder="Hvala na kupovini. Garancija, uslovi isporuke, dodatne informacije..."></textarea>
+              </label>
+              <label class="full-width">
+                Uslovi plaćanja / footer
+                <textarea id="footerNote" rows="3" placeholder="Plaćanje po predračunu / pouzećem / karticom."></textarea>
+              </label>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="preview-toolbar">
+            <div>
+              <span class="eyebrow">Live pregled</span>
+              <h2>Pregled računa</h2>
+            </div>
+            <button id="copySummaryBtn" class="btn btn-ghost btn-small">Kopiraj sažetak</button>
+          </div>
+
+          <div id="invoicePreview" class="invoice-preview"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="itemTemplate">
+      <div class="item-row">
+        <div class="item-row-top">
+          <strong>Stavka</strong>
+          <button type="button" class="remove-item btn btn-danger btn-small">Ukloni</button>
+        </div>
+        <div class="grid item-grid">
+          <label>
+            Naziv proizvoda
+            <input type="text" class="item-name" placeholder="npr. Premium patike" />
+          </label>
+          <label>
+            Model / SKU
+            <input type="text" class="item-sku" placeholder="SKU-001" />
+          </label>
+          <label class="full-width">
+            Opis
+            <input type="text" class="item-desc" placeholder="Boja, veličina, detalji proizvoda" />
+          </label>
+          <label>
+            Količina
+            <input type="number" class="item-qty" min="1" step="1" value="1" />
+          </label>
+          <label>
+            Cijena po komadu
+            <input type="number" class="item-price" min="0" step="0.01" placeholder="0.00" />
+          </label>
+          <label>
+            Popust stavke
+            <input type="number" class="item-discount" min="0" step="0.01" placeholder="0.00" />
+          </label>
+        </div>
+      </div>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
